@@ -1,0 +1,425 @@
+🚀 Google Gemini文件上传与视频理解服务已启动
+📡 服务地址: http://localhost:3002
+📋 API文档:
+   POST /upload-file          - 上传文件到Google Gemini API
+   POST /analyze-video        - 分析已上传的视频文件内容
+   POST /analyze-youtube      - 分析YouTube视频内容
+   POST /analyze-uploaded-video - 使用已上传文件URI进行视频分析
+   POST /upload-and-analyze   - 上传文件并自动进行视频分析（一体化）
+   POST /analyze-douyin       - 解析并分析抖音视频内容
+   POST /parse-douyin-batch   - 批量解析抖音视频URL（仅解析）
+   GET  /health               - 健康检查
+   GET  /info                 - 服务信息
+⏰ 启动时间: 6/10/2025, 2:13:43 AM
+🔧 支持的工作流程:
+   1. 分步操作：upload-file → analyze-uploaded-video
+   2. 一体化操作：upload-and-analyze（推荐）
+   3. YouTube分析：analyze-youtube
+   4. 抖音视频分析：analyze-douyin
+   5. 批量抖音视频解析：parse-douyin-batch
+🎯 新功能: 抖音视频解析和分析
+   - 自动解析抖音分享链接获取真实视频URL
+   - 支持视频内容智能分析
+   - 批量解析功能（最多10个视频）
+   - 智能降级处理（解析失败时自动尝试原URL）
+开始批量解析1个抖音视频...
+解析第1个视频: https://v.douyin.com/zwoc5ILJGYk/
+批量解析完成: 1/1 成功
+开始批量解析1个抖音视频...
+解析第1个视频: https://v.douyin.com/zwoc5ILJGYk/
+批量解析完成: 1/1 成功
+开始抖音视频解析和分析: {
+  douyinUrl: 'https://v.douyin.com/zwoc5ILJGYk/',
+  model: 'gemini-1.5-flash',
+  prompt: '请分析这个视频的内容...',
+  startOffset: undefined,
+  endOffset: undefined,
+  fps: undefined,
+  mediaResolution: undefined
+}
+正在解析抖音视频URL...
+尝试使用认证token进行解析...
+使用token认证成功
+成功获取视频URL: https://v3-cold2.douyinvod.com/d0da00d50d6c61d55fef69430d621e49/684731fc/video/tos/cn/tos-cn-ve-15/o4iAUCEnUdD27gApzKDfFJFBf1EQZQEBSmIeVO/?a=1128&ch=0&cr=0&dr=0&cd=0%7C0%7C0%7C0&cv=1&br=1808&bt=1808&cs=0&ds=3&ft=MgtpHQQqUnXfmoZmo0OW_QYaUqiXh3jARVJEaryxrCPD-Ipz&mime_type=video_mp4&qs=0&rc=NGhnOWk2Nmg7OmZpNGY1O0BpMzxnbHQ5cnltNDMzNGkzM0AuMWMzXzQvNTQxL2IuLTBhYSNec2pmMmRrcC9hLS1kLS9zcw%3D%3D&btag=80010e000b0000&cquery=100y&dy_q=1749492472&feature_id=fea919893f650a8c49286568590446ef&l=202506100207521935C7505DC3B4CFD83A
+开始视频内容分析...
+发送视频分析请求到Gemini API...
+抖音视频分析失败: AxiosError: Request failed with status code 400
+    at settle (/Users/huchangfeng/trae/services/file-upload-service/node_modules/axios/dist/node/axios.cjs:2049:12)
+    at Unzip.handleStreamEnd (/Users/huchangfeng/trae/services/file-upload-service/node_modules/axios/dist/node/axios.cjs:3166:11)
+    at Unzip.emit (node:events:519:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+    at Axios.request (/Users/huchangfeng/trae/services/file-upload-service/node_modules/axios/dist/node/axios.cjs:4276:41)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async /Users/huchangfeng/trae/services/file-upload-service/server.js:1845:26 {
+  code: 'ERR_BAD_REQUEST',
+  config: {
+    transitional: {
+      silentJSONParsing: true,
+      forcedJSONParsing: true,
+      clarifyTimeoutError: false
+    },
+    adapter: [ 'xhr', 'http', 'fetch' ],
+    transformRequest: [ [Function: transformRequest] ],
+    transformResponse: [ [Function: transformResponse] ],
+    timeout: 120000,
+    xsrfCookieName: 'XSRF-TOKEN',
+    xsrfHeaderName: 'X-XSRF-TOKEN',
+    maxContentLength: -1,
+    maxBodyLength: -1,
+    env: { FormData: [Function [FormData]], Blob: [class Blob] },
+    validateStatus: [Function: validateStatus],
+    headers: Object [AxiosHeaders] {
+      Accept: 'application/json, text/plain, */*',
+      'Content-Type': 'application/json',
+      'User-Agent': 'axios/1.9.0',
+      'Content-Length': '614',
+      'Accept-Encoding': 'gzip, compress, deflate, br'
+    },
+    method: 'post',
+    url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=AIzaSyBJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ',
+    data: '{"contents":[{"parts":[{"fileData":{"fileUri":"https://v3-cold2.douyinvod.com/d0da00d50d6c61d55fef69430d621e49/684731fc/video/tos/cn/tos-cn-ve-15/o4iAUCEnUdD27gApzKDfFJFBf1EQZQEBSmIeVO/?a=1128&ch=0&cr=0&dr=0&cd=0%7C0%7C0%7C0&cv=1&br=1808&bt=1808&cs=0&ds=3&ft=MgtpHQQqUnXfmoZmo0OW_QYaUqiXh3jARVJEaryxrCPD-Ipz&mime_type=video_mp4&qs=0&rc=NGhnOWk2Nmg7OmZpNGY1O0BpMzxnbHQ5cnltNDMzNGkzM0AuMWMzXzQvNTQxL2IuLTBhYSNec2pmMmRrcC9hLS1kLS9zcw%3D%3D&btag=80010e000b0000&cquery=100y&dy_q=1749492472&feature_id=fea919893f650a8c49286568590446ef&l=202506100207521935C7505DC3B4CFD83A"}},{"text":"请分析这个视频的内容"}]}]}',
+    allowAbsoluteUrls: true
+  },
+  request: <ref *1> ClientRequest {
+    _events: [Object: null prototype] {
+      abort: [Function (anonymous)],
+      aborted: [Function (anonymous)],
+      connect: [Function (anonymous)],
+      error: [Function (anonymous)],
+      socket: [Function (anonymous)],
+      timeout: [Function (anonymous)],
+      finish: [Function: requestOnFinish]
+    },
+    _eventsCount: 7,
+    _maxListeners: undefined,
+    outputData: [],
+    outputSize: 0,
+    writable: true,
+    destroyed: true,
+    _last: false,
+    chunkedEncoding: false,
+    shouldKeepAlive: true,
+    maxRequestsOnConnectionReached: false,
+    _defaultKeepAlive: true,
+    useChunkedEncodingByDefault: true,
+    sendDate: false,
+    _removedConnection: false,
+    _removedContLen: false,
+    _removedTE: false,
+    strictContentLength: false,
+    _contentLength: 614,
+    _hasBody: true,
+    _trailer: '',
+    finished: true,
+    _headerSent: true,
+    _closed: true,
+    _header: 'POST /v1beta/models/gemini-1.5-flash:generateContent?key=AIzaSyBJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ HTTP/1.1\r\n' +
+      'Accept: application/json, text/plain, */*\r\n' +
+      'Content-Type: application/json\r\n' +
+      'User-Agent: axios/1.9.0\r\n' +
+      'Content-Length: 614\r\n' +
+      'Accept-Encoding: gzip, compress, deflate, br\r\n' +
+      'Host: generativelanguage.googleapis.com\r\n' +
+      'Connection: keep-alive\r\n' +
+      '\r\n',
+    _keepAliveTimeout: 0,
+    _onPendingData: [Function: nop],
+    agent: Agent {
+      _events: [Object: null prototype],
+      _eventsCount: 2,
+      _maxListeners: undefined,
+      defaultPort: 443,
+      protocol: 'https:',
+      options: [Object: null prototype],
+      requests: [Object: null prototype] {},
+      sockets: [Object: null prototype] {},
+      freeSockets: [Object: null prototype],
+      keepAliveMsecs: 1000,
+      keepAlive: true,
+      maxSockets: Infinity,
+      maxFreeSockets: 256,
+      scheduling: 'lifo',
+      maxTotalSockets: Infinity,
+      totalSocketCount: 2,
+      maxCachedSessions: 100,
+      _sessionCache: [Object],
+      Symbol(shapeMode): false,
+      Symbol(kCapture): false
+    },
+    socketPath: undefined,
+    method: 'POST',
+    maxHeaderSize: undefined,
+    insecureHTTPParser: undefined,
+    joinDuplicateHeaders: undefined,
+    path: '/v1beta/models/gemini-1.5-flash:generateContent?key=AIzaSyBJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ',
+    _ended: true,
+    res: IncomingMessage {
+      _events: [Object],
+      _readableState: [ReadableState],
+      _maxListeners: undefined,
+      socket: null,
+      httpVersionMajor: 1,
+      httpVersionMinor: 1,
+      httpVersion: '1.1',
+      complete: true,
+      rawHeaders: [Array],
+      rawTrailers: [],
+      joinDuplicateHeaders: undefined,
+      aborted: false,
+      upgrade: false,
+      url: '',
+      method: null,
+      statusCode: 400,
+      statusMessage: 'Bad Request',
+      client: [TLSSocket],
+      _consuming: true,
+      _dumped: false,
+      req: [Circular *1],
+      _eventsCount: 4,
+      responseUrl: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=AIzaSyBJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ',
+      redirects: [],
+      Symbol(shapeMode): true,
+      Symbol(kCapture): false,
+      Symbol(kHeaders): [Object],
+      Symbol(kHeadersCount): 26,
+      Symbol(kTrailers): null,
+      Symbol(kTrailersCount): 0
+    },
+    aborted: false,
+    timeoutCb: null,
+    upgradeOrConnect: false,
+    parser: null,
+    maxHeadersCount: null,
+    reusedSocket: false,
+    host: 'generativelanguage.googleapis.com',
+    protocol: 'https:',
+    _redirectable: Writable {
+      _events: [Object],
+      _writableState: [WritableState],
+      _maxListeners: undefined,
+      _options: [Object],
+      _ended: true,
+      _ending: true,
+      _redirectCount: 0,
+      _redirects: [],
+      _requestBodyLength: 614,
+      _requestBodyBuffers: [],
+      _eventsCount: 3,
+      _onNativeResponse: [Function (anonymous)],
+      _currentRequest: [Circular *1],
+      _currentUrl: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=AIzaSyBJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ',
+      _timeout: null,
+      Symbol(shapeMode): true,
+      Symbol(kCapture): false
+    },
+    Symbol(shapeMode): false,
+    Symbol(kCapture): false,
+    Symbol(kBytesWritten): 0,
+    Symbol(kNeedDrain): false,
+    Symbol(corked): 0,
+    Symbol(kChunkedBuffer): [],
+    Symbol(kChunkedLength): 0,
+    Symbol(kSocket): TLSSocket {
+      _tlsOptions: [Object],
+      _secureEstablished: true,
+      _securePending: false,
+      _newSessionPending: false,
+      _controlReleased: true,
+      secureConnecting: false,
+      _SNICallback: null,
+      servername: 'generativelanguage.googleapis.com',
+      alpnProtocol: false,
+      authorized: true,
+      authorizationError: null,
+      encrypted: true,
+      _events: [Object: null prototype],
+      _eventsCount: 9,
+      connecting: false,
+      _hadError: false,
+      _parent: null,
+      _host: 'generativelanguage.googleapis.com',
+      _closeAfterHandlingError: false,
+      _readableState: [ReadableState],
+      _writableState: [WritableState],
+      allowHalfOpen: false,
+      _maxListeners: undefined,
+      _sockname: null,
+      _pendingData: null,
+      _pendingEncoding: '',
+      server: undefined,
+      _server: null,
+      ssl: [TLSWrap],
+      _requestCert: true,
+      _rejectUnauthorized: true,
+      timeout: 5000,
+      parser: null,
+      _httpMessage: null,
+      autoSelectFamilyAttemptedAddresses: [Array],
+      Symbol(alpncallback): null,
+      Symbol(res): [TLSWrap],
+      Symbol(verified): true,
+      Symbol(pendingSession): null,
+      Symbol(async_id_symbol): -1,
+      Symbol(kHandle): [TLSWrap],
+      Symbol(lastWriteQueueSize): 0,
+      Symbol(timeout): Timeout {
+        _idleTimeout: 5000,
+        _idlePrev: [TimersList],
+        _idleNext: [Timeout],
+        _idleStart: 790809,
+        _onTimeout: [Function: bound ],
+        _timerArgs: undefined,
+        _repeat: null,
+        _destroyed: false,
+        Symbol(refed): false,
+        Symbol(kHasPrimitive): false,
+        Symbol(asyncId): 271,
+        Symbol(triggerId): 269,
+        Symbol(kAsyncContextFrame): undefined
+      },
+      Symbol(kBuffer): null,
+      Symbol(kBufferCb): null,
+      Symbol(kBufferGen): null,
+      Symbol(shapeMode): true,
+      Symbol(kCapture): false,
+      Symbol(kSetNoDelay): false,
+      Symbol(kSetKeepAlive): true,
+      Symbol(kSetKeepAliveInitialDelay): 1,
+      Symbol(kBytesRead): 0,
+      Symbol(kBytesWritten): 0,
+      Symbol(connect-options): [Object]
+    },
+    Symbol(kOutHeaders): [Object: null prototype] {
+      accept: [Array],
+      'content-type': [Array],
+      'user-agent': [Array],
+      'content-length': [Array],
+      'accept-encoding': [Array],
+      host: [Array]
+    },
+    Symbol(errored): null,
+    Symbol(kHighWaterMark): 65536,
+    Symbol(kRejectNonStandardBodyWrites): false,
+    Symbol(kUniqueHeaders): null
+  },
+  response: {
+    status: 400,
+    statusText: 'Bad Request',
+    headers: Object [AxiosHeaders] {
+      vary: 'Origin, X-Origin, Referer',
+      'content-type': 'application/json; charset=UTF-8',
+      date: 'Mon, 09 Jun 2025 18:26:54 GMT',
+      server: 'scaffolding on HTTPServer2',
+      'x-xss-protection': '0',
+      'x-frame-options': 'SAMEORIGIN',
+      'x-content-type-options': 'nosniff',
+      'server-timing': 'gfet4t7; dur=39',
+      'alt-svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000',
+      'transfer-encoding': 'chunked'
+    },
+    config: {
+      transitional: [Object],
+      adapter: [Array],
+      transformRequest: [Array],
+      transformResponse: [Array],
+      timeout: 120000,
+      xsrfCookieName: 'XSRF-TOKEN',
+      xsrfHeaderName: 'X-XSRF-TOKEN',
+      maxContentLength: -1,
+      maxBodyLength: -1,
+      env: [Object],
+      validateStatus: [Function: validateStatus],
+      headers: [Object [AxiosHeaders]],
+      method: 'post',
+      url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=AIzaSyBJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ',
+      data: '{"contents":[{"parts":[{"fileData":{"fileUri":"https://v3-cold2.douyinvod.com/d0da00d50d6c61d55fef69430d621e49/684731fc/video/tos/cn/tos-cn-ve-15/o4iAUCEnUdD27gApzKDfFJFBf1EQZQEBSmIeVO/?a=1128&ch=0&cr=0&dr=0&cd=0%7C0%7C0%7C0&cv=1&br=1808&bt=1808&cs=0&ds=3&ft=MgtpHQQqUnXfmoZmo0OW_QYaUqiXh3jARVJEaryxrCPD-Ipz&mime_type=video_mp4&qs=0&rc=NGhnOWk2Nmg7OmZpNGY1O0BpMzxnbHQ5cnltNDMzNGkzM0AuMWMzXzQvNTQxL2IuLTBhYSNec2pmMmRrcC9hLS1kLS9zcw%3D%3D&btag=80010e000b0000&cquery=100y&dy_q=1749492472&feature_id=fea919893f650a8c49286568590446ef&l=202506100207521935C7505DC3B4CFD83A"}},{"text":"请分析这个视频的内容"}]}]}',
+      allowAbsoluteUrls: true
+    },
+    request: <ref *1> ClientRequest {
+      _events: [Object: null prototype],
+      _eventsCount: 7,
+      _maxListeners: undefined,
+      outputData: [],
+      outputSize: 0,
+      writable: true,
+      destroyed: true,
+      _last: false,
+      chunkedEncoding: false,
+      shouldKeepAlive: true,
+      maxRequestsOnConnectionReached: false,
+      _defaultKeepAlive: true,
+      useChunkedEncodingByDefault: true,
+      sendDate: false,
+      _removedConnection: false,
+      _removedContLen: false,
+      _removedTE: false,
+      strictContentLength: false,
+      _contentLength: 614,
+      _hasBody: true,
+      _trailer: '',
+      finished: true,
+      _headerSent: true,
+      _closed: true,
+      _header: 'POST /v1beta/models/gemini-1.5-flash:generateContent?key=AIzaSyBJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ HTTP/1.1\r\n' +
+        'Accept: application/json, text/plain, */*\r\n' +
+        'Content-Type: application/json\r\n' +
+        'User-Agent: axios/1.9.0\r\n' +
+        'Content-Length: 614\r\n' +
+        'Accept-Encoding: gzip, compress, deflate, br\r\n' +
+        'Host: generativelanguage.googleapis.com\r\n' +
+        'Connection: keep-alive\r\n' +
+        '\r\n',
+      _keepAliveTimeout: 0,
+      _onPendingData: [Function: nop],
+      agent: [Agent],
+      socketPath: undefined,
+      method: 'POST',
+      maxHeaderSize: undefined,
+      insecureHTTPParser: undefined,
+      joinDuplicateHeaders: undefined,
+      path: '/v1beta/models/gemini-1.5-flash:generateContent?key=AIzaSyBJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ',
+      _ended: true,
+      res: [IncomingMessage],
+      aborted: false,
+      timeoutCb: null,
+      upgradeOrConnect: false,
+      parser: null,
+      maxHeadersCount: null,
+      reusedSocket: false,
+      host: 'generativelanguage.googleapis.com',
+      protocol: 'https:',
+      _redirectable: [Writable],
+      Symbol(shapeMode): false,
+      Symbol(kCapture): false,
+      Symbol(kBytesWritten): 0,
+      Symbol(kNeedDrain): false,
+      Symbol(corked): 0,
+      Symbol(kChunkedBuffer): [],
+      Symbol(kChunkedLength): 0,
+      Symbol(kSocket): [TLSSocket],
+      Symbol(kOutHeaders): [Object: null prototype],
+      Symbol(errored): null,
+      Symbol(kHighWaterMark): 65536,
+      Symbol(kRejectNonStandardBodyWrites): false,
+      Symbol(kUniqueHeaders): null
+    },
+    data: { error: [Object] }
+  },
+  status: 400
+}
+API错误响应: {
+  status: 400,
+  data: {
+    error: {
+      code: 400,
+      message: 'API key not valid. Please pass a valid API key.',
+      status: 'INVALID_ARGUMENT',
+      details: [Array]
+    }
+  }
+}
+开始批量解析1个抖音视频...
+解析第1个视频: https://v.douyin.com/zwoc5ILJGYk/
+批量解析完成: 1/1 成功
+收到SIGTERM信号，正在关闭服务器...
